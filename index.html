@@ -1,0 +1,109 @@
+<!DOCTYPE html>/
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GUTIERREZ | PORTFOLIO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">MY<span>PORTFOLIO</span></div>
+        <ul class="nav-links">
+            <li><a href="#" onclick="showSection('home')">Home</a></li>
+            <li><a href="#" onclick="showSection('about')">About Me</a></li>
+            <li><a href="#" onclick="showSection('activities')">Activities</a></li>
+            <li><a href="#" onclick="showSection('research')">JS Research</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+
+        <section id="home" class="content-section active">
+            <div class="hero">
+                <h1>Semi Final</h1>
+                <h2>Compilation of my HTML and CSS activities.</h2>
+                <button class="main-btn" onclick="showSection('activities')">View Activities</button>
+            </div>
+        </section>
+
+        <section id="about" class="content-section">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-flex">
+                <div class="profile-box">
+                    <div class="photo-placeholder">
+						<img src="me.png" alt="ANGELINE H. GUTIERREZ">
+					</div>
+                </div>
+                <div class="about-info">
+                    <h3>Hello! I am Angeline Hernandez Gutierrez</h3>
+                    <p>I am a student developer passionate about building interactive and visually striking websites. This portfolio showcases my journey in learning HTML and CSS.</p>
+                    <p>Check out my work in the activities section to see how I apply coding logic to design.</p>
+                </div>
+            </div>
+        </section>
+
+       <section id="activities" class="content-section">
+    <h2 class="section-title">My Activities</h2>
+    
+    <div id="activity-list" class="activity-grid">
+        <button class="act-btn" onclick="showSubActivities()">
+            <span class="icon">📁</span> HTML & CSS Activities (Many Tasks)
+        </button>
+        <button class="act-btn" onclick="openActivity('calendar')">
+            <span class="icon">📅</span> Calendar
+        </button>
+        <button class="act-btn" onclick="openActivity('regform')">
+            <span class="icon">📝</span> Registration Form
+        </button>
+    </div>
+
+    <div id="sub-activity-grid" class="activity-grid" style="display:none;">
+        <button class="back-link" id="sub-back-btn" onclick="backToActivities()" style="grid-column: 1/-1;">← Back to Main Categories</button>
+        <button class="act-btn" onclick="openActivity('task1')">Task 1</button>
+        <button class="act-btn" onclick="openActivity('task2')">Task 2</button>
+        <button class="act-btn" onclick="openActivity('task3')">Task 3</button>
+        </div>
+
+    <div id="activity-viewer" class="viewer-area">
+        <div class="sticky-controls">
+    <button class="back-link" onclick="backToActivities()">← Back</button>
+    
+    <div class="nav-buttons">
+        <button class="nav-btn" onclick="changeActivity(-1)">« Prev Task</button>
+        <button class="nav-btn" onclick="changeActivity(1)">Next Task »</button>
+    </div>
+    
+    <button class="toggle-code-btn" onclick="toggleCode()">Code / Output</button>
+</div>
+        <div class="viewer-content">
+            <div id="output-display" class="view active"></div>
+            <div id="code-display" class="view">
+                <pre><code id="code-text"></code></pre>
+            </div>
+        </div>
+    </div>
+</section>
+
+        <section id="research" class="content-section">
+            <h2 class="section-title">JS Research</h2>
+            <div class="research-grid">
+                <div class="res-card"><span>01</span> Form Validation</div>
+                <div class="res-card"><span>02</span> Image Sliders</div>
+                <div class="res-card"><span>03</span> Dark Mode Toggle</div>
+                <div class="res-card"><span>04</span> Modals</div>
+                <div class="res-card"><span>05</span> Search Filters</div>
+                <div class="res-card"><span>06</span> Countdown Timers</div>
+                <div class="res-card"><span>07</span> API Fetching</div>
+                <div class="res-card"><span>08</span> Smooth Scrolling</div>
+                <div class="res-card"><span>09</span> Interactive Maps</div>
+                <div class="res-card"><span>10</span> Drag & Drop</div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

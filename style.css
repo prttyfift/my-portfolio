@@ -1,0 +1,149 @@
+* { 
+	margin: 0; 
+	padding: 0; 
+	box-sizing: border-box; 
+	font-family: 'Segoe UI', sans-serif; 
+	
+}
+
+body { 
+height: 100%;
+	color: crimson; 
+	overflow: auto; 
+	background-image: url('shesh.gif'); 
+	background-size: cover;
+	background-position: center; 
+	background-repeat: no-repeat; 
+	background-attachment: fixed;
+}
+.container { background-color: rgba(255, 255, 255, 0); min-height: 100vh; padding: 10px;}
+
+/* NAVIGATION */
+.navbar {
+	width: 100%;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 2rem; background: black; border-bottom: 2px solid #ff0000;
+    position: fixed; top: 0; z-index: 1000; 
+}
+.logo { font-size: 1.5rem; font-weight: bold; letter-spacing: 2px; }
+.logo span { color: #ff0000; }
+.nav-links { display: flex; list-style: none; }
+.nav-links li { margin-left: 25px; }
+.nav-links a { text-decoration: none; color: white; font-size: 13px; text-transform: uppercase; transition: 0.3s; font-weight: 600; }
+.nav-links a:hover { color: #ff0000; }
+
+/* SECTIONS & TRANSITIONS */
+.content-section { display: none; padding: 80px 10%; animation: fadeUp 0.6s ease; }
+.content-section.active { display: block; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+.section-title { font-size: 2.5rem; color: #ff0000; margin-bottom: 30px; text-transform: uppercase; border-left: 8px solid #ff0000; padding-left: 15px; }
+
+/* HOME HERO */
+.hero { text-align: center; padding-top: 50px; }
+.hero h1 { color: black; font-size: 4rem; margin-bottom: 10px; }
+.hero h2 { color: white; }
+.main-btn { background: red; color: white; border: none; padding: 15px 40px; font-weight: bold; cursor: pointer; margin-top: 20px; transition: 0.3s; border-radius: 20px}
+.main-btn:hover { background: #b30000; box-shadow: 0 0 20px rgba(255,0,0,0.4); }
+
+/* ACTIVITY GRID */
+.activity-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.act-btn { 
+    background: #111; border: 1px solid #222; color: white; padding: 50px 20px; 
+    font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: 0.3s; border-radius: 8px;
+}
+.act-btn:hover { border-color: #ff0000; transform: translateY(-5px); background: #1a0000; }
+.icon { display: block; font-size: 2rem; margin-bottom: 10px; }
+
+/* VIEWER AREA */
+.viewer-area { display: none; animation: fadeIn 0.4s ease; }
+.back-link { background: transparent; color: #ff0000; border: none; cursor: pointer; margin-bottom: 20px; font-weight: bold; }
+.viewer-content { 
+    background: #0a0a0a; min-height: 500px; border: 1px solid #333; position: relative; 
+    padding: 40px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.view { display: none; }
+.view.active { display: block; }
+
+/* TOGGLE BUTTON (BOTTOM RIGHT) */
+.toggle-code {
+    position: absolute; bottom: 30px; right: 30px; 
+    background: #ff0000; color: white; border: none; padding: 12px 25px;
+    border-radius: 50px; cursor: pointer; font-weight: bold; z-index: 10;
+    box-shadow: 0 5px 15px rgba(255,0,0,0.3); transition: 0.3s;
+}
+.toggle-code:hover { transform: scale(1.1); background: #cc0000; }
+
+pre { background: #000; padding: 20px; color: #00ff41; overflow-x: auto; border-radius: 8px; font-family: monospace; line-height: 1.5; }
+
+/* ABOUT & RESEARCH */
+.about-info { text-align: center; padding-top: 50px; color: white; font-size: 4; width: 1000px; height: 300px;  border: 3px solid #ff0000; display: flex; align-items: center; justify-content: center;}
+.about-flex { display: flex; gap: 40px; align-items: center; }
+.photo-placeholder { width: 300px; height: 280px;  border: 3px solid #ff0000; display: flex; align-items: center; justify-content: center; }
+.photo-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: auto;
+}
+.research-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+.res-card { background: #111; padding: 20px; border-left: 5px solid #ff0000; font-weight: bold; }
+.res-card span { color: #ff0000; margin-right: 15px; }
+
+@media (max-width: 768px) {
+    .about-flex, .research-grid { flex-direction: column; grid-template-columns: 1fr; }
+}
+/* STICKY CONTROLS */
+.sticky-controls {
+    position: sticky;
+    top: 70px; /* Adjust based on your navbar height */
+    z-index: 100;
+    background: #1a1a1a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border: 1px solid #ff0000;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-btn, .toggle-code-btn {
+    background: #ff0000;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.nav-btn:hover, .toggle-code-btn:hover {
+    background: #b30000;
+}
+
+.back-link {
+    color: #ff0000;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Ensure the code block doesn't hide behind the sticky bar */
+.viewer-content {
+    margin-top: 10px;
+}
+
+pre {
+    max-height: 70vh; /* Optional: adds a scrollbar to code if it's too long */
+    overflow-y: auto;
+}
+

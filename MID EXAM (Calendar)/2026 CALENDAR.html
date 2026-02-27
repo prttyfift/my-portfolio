@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<head>
+	
+    <title>2026 Calendar</title>
+	
+    <style>
+        body {
+            font-family: 'Garamond', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffebee;
+            color: #333;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        h1 {
+            width: 100%;
+            text-align: center;
+            color: #d32f2f;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .calendar-container {
+            border: 2px solid #d32f2f;
+            width: 320px;
+            transition: transform 0.4s ease;
+            background-color: white;
+            position: relative;
+        }
+
+        .calendar-container:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 10px 20px rgba(211, 47, 47, 0.2);
+			z-index: 10;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            text-align: center;
+            padding: 8px;
+            border: 1px solid #ffcdd2;
+            font-size: 0.85em;
+        }
+
+		.month-img {
+            width: 100%;
+            height: 65px;
+            object-fit: cover;
+            display: block;
+        }
+		
+		.season-info {
+            font-style: italic;
+            font-size: 1.3em;
+        }
+		
+		.dry-season {
+			background-color: #fff3e0; 
+			color: #e65100; 
+		}
+
+		.rainy-season {
+			background-color: #e1f5fe;
+			color: #0277bd; 
+		}
+
+        .season-label {
+            display: block;
+            font-weight: bold;
+            padding: 2px 0;
+        }
+
+        .days-header {
+            background-color: #b71c1c;
+            color: white;
+        }
+
+        .holiday {
+            background-color: #ffebee;
+            color: #d32f2f;
+            font-weight: bold;
+            position: relative;
+        }
+
+        .holiday:hover::after {
+            content: attr(data-holiday);
+            position: absolute;
+            bottom: 120;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 15px;
+            white-space: nowrap;
+            z-index: 10;
+        }
+
+        .birthday {
+            background-color: red;
+            color: white;
+            font-weight: bold;
+			position: relative;
+        }
+
+        .birthday:hover:after {
+			content: attr(data-birthday);
+            position: absolute;
+            bottom: 120%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 15px;
+            white-space: nowrap;
+            z-index: 10;
+        }
+
+        .empty-day {
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+	<body>
+
+		<h1>2026 CALENDAR</h1>
+
+		<div class="calendar-container">
+			<table>
+	
+				<tr><td colspan= "7" class="season-info dry-season">
+				<img src="jan.jpg" alt ="January" class="month-img">
+				<span class="season-label">Cool Dry</span></td></tr>
+		
+				<tr class="days-header">
+				<td>S</td><td>M</td><td>T</td><td>W</td><td>TH</td><td>F</td><td>S</td></tr>
+		
+				<tr><td class="empty-day"></td><td class="empty-day"></td><td class="empty-day"></td><td class="empty-day"></td>
+				<td class="holiday" data-holiday="New Year's Day">1</td><td>2</td><td>3</td></tr>
+				<tr><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+				<tr><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td></tr>
+				<tr><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td></tr>
+				<tr><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td></tr>
+		
+			</table>
+		</div>
+
+		<div class="calendar-container">
+			<table>
+	
+				<tr><td colspan="7" class="season-info dry-season">
+				<img src="feb.jpg" alt ="February" class="month-img">
+				<span class="season-label">Cool Dry</span></td></tr>
+		
+				<tr class="days-header">
+				<td>S</td><td>M</td><td>T</td><td>W</td><td>TH</td><td>F</td><td>S</td></tr>
+		
+				<tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+				<tr><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td></tr>
+				<tr><td>15</td><td>16</td><td class="holiday" data-holiday="Chinese New Year">17</td><td>18</td><td>19</td><td>20</td><td>21</td></tr>
+				<tr><td>22</td><td>23</td><td>24</td><td class="holiday" data-holiday="EDSA People Power Revolution Anniversary">25</td><td>26</td><td>27</td><td>28</td></tr>
+		
+			</table>
+		</div>
+
+		<div class="calendar-container">
+			<table>
+	
+				<tr><td colspan="7" class="season-info dry-season">
+				<img src="march.jpg" alt ="March" class="month-img">
+				<span class="season-label">Hot Dry</span></td></tr>
+		
+				<tr class="days-header">
+				<td>S</td><td>M</td><td>T</td><td>W</td><td>TH</td><td>F</td><td>S</td></tr>
+		
+				<tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+				<tr><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td></tr>
+				<tr><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td></tr>
+				<tr><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td></tr>
+				<tr><td>29</td><td>30</td><td>31</td><td class="empty-day"></td><td class="empty-day"></td><td class="empty-day"></td><td class="empty-day"></td></tr>
+		
+			</table>
+		</div>
+
+		<div class="calendar-container">
+			<table>
+	
+				<tr><td colspan="7" class="season-info dry-season">
+				<img src="april.jpg" alt ="April" class="month-img">
+				<span class="season-label">Hot Dry</span></td></tr>
+				
+				<tr class="days-header">
+				<td>S</td><td>M</td><td>T</td><td>W</td><td>TH</td><td>F</td><td>S</td></tr>
+		
+				<tr><td class="empty-day"></td><td class="empty-day"></td><td class="empty-day"></td><td>1</td><td  class="holiday" data-holiday="Maundy Thursday">2</td><td class="holiday" data-holiday="Good Friday">3</td><td class="holiday" data-holiday="Black Saturday">4</td></tr>
+				<tr><td>5</td><td>6</td><td>7</td><td>8</td><td class="holiday" data-holiday="Araw ng Kagitingan">9</td><td>10</td><td>11</td></tr>
+				<tr><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td></tr>
+				<tr><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td></tr>
+				<tr><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td class="empty-day"></td><td class="empty-day"></td></tr>
+		
+			</table>
+		</div>
+
+		<div class="calendar-container">
+			<table>
+		
+				<tr><td colspan="7" class="season-info dry-season">
+				<img src="may.jpg" alt ="May" class="month-img">
+				<span class="season-label">Hot Dry</span></td></tr>
+		
+				<tr class="days-header"><td>S</td><td>M</td><td>T</td><td>W</td><td>TH</td><td>F</td><td>S</td></tr>
+		
+				<tr><td class="empty-day"></td><td class="empty-day"></td><td class="empty-day"></td><td class="empty-day"></td><td class="empty-day"></td><td class="holiday" data-holiday="Labor Day">1</td><td>2</td></tr>
+				<tr><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr>
+				<tr><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td></tr>
+				<tr><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td></tr>
+				<tr><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td></tr>
+				<tr><td>31</td><td class="empty-day"></td><td class="empty-day"></td><td class="empty-day"></td><td class="empty-day"></td><td class="empty-day"></td><td class="empty-day"></td></tr>
+		
+			</table>
+		</div>
+
+		<div class="calendar-container">
+			<table>
+			
+				<tr><td colspan="7" class="season-info rainy-season">
+				<img src="june.jpg" alt ="June" class="month-img">
+				<span class="season-label">Rainy</span></td></tr>
+				
+				<tr class="days-header">
+				<td>S</td><td>M</td><td>T</td><td>W</td><td>TH</td><td>F</td><td>S</td></tr>
+		
+				<tr><td class="empty-day"></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+				<tr><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td class="holiday" data-holiday="Independence Day">12</td><td>13</td></tr>
+				<tr><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td></tr>
+				<tr><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td></tr>
+				<tr><td>28</td><td>29</td><td>30</td><td class="empty-day"></td><td class="empty-day"></td><td class="empty-day"></td><td class="empty-day"></td></tr>
+				
+			</table>
+		</div>
+
+		<div class="calendar-container">
+			<table>
+			
+				<tr><td colspan="7" class="season-info rainy-season">
+				<img src="july.jpg" alt ="July" class="month-img">
+				<span class="season-label">Rainy</span></td></tr>
+				
+				<tr class="days-header">
+				<td>S</td><td>M</td><td>T</td><td>W</td><td>TH</td><td>F</td><td>S</td></tr>
+				<tr><td class="empty-day"></td><td class="empty-day"></td><td class="empty-day"></td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+				
+				<tr><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr>
+				<tr><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td></tr>
+				<tr><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td></tr>
+				<tr><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td><td class="empty-day"></td></tr>
+				
+			</table>
+		</div>
+
+		<div class="calendar-container">
+			<table>
+			
+				<tr><td colspan="7" class="season-info rainy-season">
+				<img src="aug.jpg" alt ="August" class="month-img">
+				<span class="season-label">Rainy</span></td></tr>
+				
+				<tr class="days-header">
+				<td>S</td><td>M</td><td>T</td><td>W</td><td>TH</td><td>F</td><td>S</td></tr>
+				
+				<tr><td class="empty-day"></td><td class="empty-day"></td><td class="empty-day"></td><td class="empty-day"></td><td class="empty-day"></td><td class="empty-day"></td><td>1</td></tr>
+				<tr><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+				<tr><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td></tr>
+				<tr><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td class="holiday" data-holiday="Ninoy Aquino Day">21</td><td>22</td></tr>
+				<tr><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td></tr>
+				<tr><td>30</td><td class="holiday" data-holiday="National Heroes Day">31</td><td class="empty-day"></td><td class="empty-day"></td><td class="empty-day"></td><td class="empty-day"></td><td class="empty-day"></td></tr>
+				
+			</table>
+		</div>
+
+		<div class="calendar-container">
+			<table>
+			
+				<tr><td colspan="7" class="season-info rainy-season">
+				<img src="sep.jpg" alt ="September" class="month-img">
+				<span class="season-label">Rainy</span></td></tr>
+				
+				<tr class="days-header">
+				<td>S</td><td>M</td><td>T</td><td>W</td><td>TH</td><td>F</td><td>S</td></tr>
+				
+				<tr><td class="empty-day"></td><td class="empty-day"></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+				<tr><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+				<tr><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td></tr>
+				<tr><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td></tr>
+				<tr><td>27</td><td>28</td><td>29</td><td>30</td><td class="empty-day"></td><td class="empty-day"></td><td class="empty-day"></td></tr>
+				
+			</table>
+		</div>
+
+		<div class="calendar-container">
+			<table>
+			
+				<tr><td colspan="7" class="season-info rainy-season">
+				<img src="oct.jpg" alt ="October" class="month-img">
+				<span class="season-label">Rainy</span></td></tr>
+				
+				<tr class="days-header">
+				<td>S</td><td>M</td><td>T</td><td>W</td><td>TH</td><td>F</td><td>S</td></tr>
+				
+				<tr><td class="empty-day"></td><td class="empty-day"></td><td class="empty-day"></td><td class="empty-day"></td><td>1</td><td>2</td><td>3</td></tr>
+				<tr><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+				<tr><td>11</td><td>12</td><td>13</td><td>14</td><td class="birthday" data-birthday="Angeline's birthday">🎂</td><td>16</td><td>17</td></tr>
+				<tr><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td></tr>
+				<tr><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td></tr>
+				
+			</table>
+		</div>
+
+		<div class="calendar-container">
+			<table>
+			
+				<tr><td colspan="7" class="season-info rainy-season">
+				<img src="nov.jpg" alt ="November" class="month-img">
+				<span class="season-label">Rainy</span></td></tr>
+				
+				<tr class="days-header">
+				<td>S</td><td>M</td><td>T</td><td>W</td><td>TH</td><td>F</td><td>S</td></tr>
+				
+				<tr><td class="holiday" data-holiday="All Saints' Day">1</td><td class="holiday" data-holiday="All Souls' Day">2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+				<tr><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td></tr>
+				<tr><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td></tr>
+				<tr><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td></tr>
+				<tr><td>29</td><td class="holiday" data-holiday="Bonifacio Day">30</td><td class="empty-day"></td><td class="empty-day"></td><td class="empty-day"></td><td class="empty-day"></td><td class="empty-day"></td></tr>
+				
+			</table>
+		</div>
+
+		<div class="calendar-container">
+			<table>
+			
+				<tr><td colspan="7" class="season-info dry-season">
+				<img src="dec.jpg" alt ="December" class="month-img">
+				<span class="season-label">Cool Dry</span></td></tr>
+				
+				<tr class="days-header">
+				<td>S</td><td>M</td><td>T</td><td>W</td><td>TH</td><td>F</td><td>S</td></tr>
+				
+				<tr><td class="empty-day"></td><td class="empty-day"></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+				<tr><td>6</td><td>7</td><td class="holiday" data-holiday="Feast of the Immaculate Conception of Mary">8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+				<tr><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td></tr>
+				<tr><td>20</td><td>21</td><td>22</td><td>23</td><td class="holiday" data-holiday="Christmas Eve">24</td><td class="holiday" data-holiday="Christmas Day">25</td><td>26</td></tr>
+				<tr><td>27</td><td>28</td><td>29</td><td class="holiday" data-holiday="Rizal Day">30</td><td class="holiday" data-holiday="New Year's Eve">31</td><td class="empty-day"></td><td class="empty-day"></td></tr>
+				
+			</table>
+		</div>
+
+	</body>
+</html>
